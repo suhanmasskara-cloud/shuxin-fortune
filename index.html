@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>舒心好運籤</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+  margin: 0;
+  font-family: "Noto Sans TC", sans-serif;
+  background: linear-gradient(#fff3c4, #ffd54f);
+  text-align: center;
+  overflow: hidden;
+}
+
+h1 {
+  color: #c62828;
+  margin-top: 20px;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: #6d4c41;
+}
+
+.tube {
+  width: 160px;
+  height: 260px;
+  background: linear-gradient(#d32f2f, #b71c1c);
+  border-radius: 80px;
+  margin: 50px auto;
+  position: relative;
+  cursor: pointer;
+  box-shadow: 0 0 25px rgba(255, 200, 0, 0.9);
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 10px rgba(255,200,0,0.4); }
+  to { box-shadow: 0 0 30px rgba(255,200,0,1); }
+}
+
+.shake {
+  animation: shake 0.5s;
+}
+
+@keyframes shake {
+  0% { transform: rotate(0); }
+  25% { transform: rotate(3deg); }
+  50% { transform: rotate(-3deg); }
+  75% { transform: rotate(3deg); }
+  100% { transform: rotate(0); }
+}
+
+.stick {
+  width: 130px;
+  background: #fff8e1;
+  padding: 18px;
+  border-radius: 10px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -240px;
+  transition: bottom 0.8s ease;
+  box-shadow: 0 8px 14px rgba(0,0,0,0.3);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.show {
+  bottom: -40px;
+}
+
+.star {
+  position: absolute;
+  color: #fff;
+  font-size: 18px;
+  animation: float 2s linear forwards;
+}
+
+@keyframes float {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-120px); opacity: 0; }
+}
+
+.hint {
+  font-size: 0.85rem;
+  color: #6d4c41;
+}
+</style>
+</head>
+
+<body>
+
+<h1>舒心好運籤</h1>
+<div class="subtitle">給正在努力的你：你不孤單。</div>
+
+<div class="tube" id="tube" onclick="draw()">
+  <div id="stick" class="stick"></div>
+</div>
+
+<div class="hint">點一下籤筒抽籤</div>
+
+<script>
+const fortunes = [
+"你已經比昨天更前進了，就算你自己沒有發現，那些累積都是真實存在的。",
+"你會緊張，是因為你在乎，而在乎本身就是一種很珍貴的努力。",
+"放心，你不是一個人走到這裡的，你身邊的每個人都和你一起努力著。",
+"你現在付出的每一分心力，都不會白費。",
+"深呼吸一下，你沒有落後，一切都還在掌握之中。",
+"你已經撐到現在了，這件事本身就非常了不起。",
+"現在的你，不需要再證明什麼，你已經值得肯定了。",
+"你比你自己想像的還要可靠，只是你還沒完全看見而已。",
+"不用和任何人比較，你有屬於自己的節奏，而那個節奏是剛剛好的。",
+"一步一步慢慢走，你真的會走到你想去的地方。",
+"未來的你，會很感謝現在沒有放棄的自己。",
+"就算你會害怕，你還是繼續往前走了，這就是勇敢。",
+"今天的你，已經比過去很多時候的自己更堅強了。",
+"你能走到今天，靠的不是運氣，而是你的努力。",
+"你現在覺得很累，是因為你真的很認真。",
+"就算你現在很不安，你仍然可以把事情一件一件完成。",
+"今天只要穩穩地走，不用跑，也沒有關係。",
+"你願意撐到現在，代表你其實很重視自己的未來。",
+"你不是孤單的，你的努力有人看見。",
+"就算你現在沒有信心，也沒關係，信心會慢慢長出來。",
+"老師想告訴你：我真的相信你。",
+"需要的東西，就只有決心而已。——魔法使費倫",
+"會感到害怕，並不是一件壞事，就是這股恐懼，將我一路帶來這裡的。——戰士艾冉"
+];
+
+function draw() {
+  const tube = document.getElementById("tube");
+  const stick = document.getElementById("stick");
+
+  tube.classList.remove("shake");
+  stick.classList.remove("show");
+
+  setTimeout(() => {
+    tube.classList.add("shake");
+    createStars();
+
+    const f = fortunes[Math.floor(Math.random() * fortunes.length)];
+    stick.innerText = f;
+    stick.classList.add("show");
+  }, 200);
+}
+
+function createStars() {
+  for (let i = 0; i < 6; i++) {
+    const star = document.createElement("div");
+    star.className = "star";
+    star.innerText = "✨";
+    star.style.left = Math.random() * window.innerWidth + "px";
+    star.style.top = "300px";
+    document.body.appendChild(star);
+    setTimeout(() => star.remove(), 2000);
+  }
+}
+</script>
+
+</body>
+</html>
